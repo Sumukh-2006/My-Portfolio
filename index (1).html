@@ -4,9 +4,9 @@
 <title>Sumukh Shandilya – ML and backend engineer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
-:root{--bg:#e9f0f2;--fg:#0c2230;--mut:#4d6572;--acc:#1b4fd6;--card:rgba(255,255,255,.72);--line:rgba(12,34,48,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1c26;--fg:#e6f0f2;--mut:#93aab5;--acc:#ffc233;--card:rgba(16,40,52,.72);--line:rgba(230,240,242,.2);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a1c26;--fg:#e6f0f2;--mut:#93aab5;--acc:#ffc233;--card:rgba(16,40,52,.72);--line:rgba(230,240,242,.2);color-scheme:dark}
+:root{--bg:#f1f1f1;--fg:#111111;--mut:#666666;--acc:#111111;--card:rgba(255,255,255,.75);--line:rgba(0,0,0,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
@@ -148,7 +148,7 @@ function fly(){
  st.forEach((s,i)=>{const d=i-cam,o=Math.max(0,Math.min(1,d>0?1-d*.8:1+d*1.8));
   const sx=Math.sin(i*1.9)*170-Math.sin(cam*1.9)*170,sy=Math.cos(i*1.3)*80-Math.cos(cam*1.3)*80,bk=Math.max(-5,Math.min(5,vel*120));s.style.transform=`translate3d(${sx}px,${sy}px,${(cam-i)*D}px) rotateY(${d*-16}deg) rotateZ(${bk+d*2}deg)`;s.style.opacity=o;s.style.visibility=o>.01?'visible':'hidden';s.style.pointerEvents=Math.abs(d)<.3?'auto':'none'});
  [...dots.children].forEach((b,i)=>b.classList.toggle('on',i==Math.round(cam)));
- const W=bg.width,H=bg.height,T=performance.now(),ac=css('--acc'),v=Math.min(.3,Math.abs(target-cam)*.5),cols=[ac,'#2bb3c0',ac];
+ const W=bg.width,H=bg.height,T=performance.now(),ac=css('--acc'),v=Math.min(.3,Math.abs(target-cam)*.5),cols=[ac,'#888888',ac];
  bx.clearRect(0,0,W,H);bx.globalAlpha=1;
  for(let i=0;i<3;i++){const a=T/4000+i*2.1,x=W*(.5+.4*Math.sin(a*.9+i)+mxp*.12),y=H*(.5+.35*Math.cos(a*.7)+myp*.12),g=bx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.45);g.addColorStop(0,cols[i]+'30');g.addColorStop(1,cols[i]+'00');bx.fillStyle=g;bx.fillRect(0,0,W,H)}
  bx.fillStyle=ac;bx.strokeStyle=ac;const pr=[];
