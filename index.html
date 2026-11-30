@@ -4,9 +4,9 @@
 <title>Sumukh Shandilya – ML and backend engineer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
-:root{--bg:#f1f1f1;--fg:#111111;--mut:#666666;--acc:#111111;--card:rgba(255,255,255,.75);--line:rgba(0,0,0,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}
+:root{--bg:#f8f8f8;--fg:#111111;--mut:#666666;--acc:#111111;--card:rgba(255,255,255,.75);--line:rgba(0,0,0,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b21;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1b21;--fg:#f0f0f0;--mut:#9a9a9a;--acc:#f5f5f5;--card:rgba(30,30,30,.72);--line:rgba(255,255,255,.2);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
@@ -56,6 +56,9 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 #top{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:5;font:800 1.05rem 'Bricolage Grotesque',sans-serif}
 @media(max-width:760px){.hero{flex-direction:column-reverse;justify-content:center;gap:12px}.photo{width:34vh}.grid{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}.ms{font-size:.72rem}.car{height:350px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#cm{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}
+@media(hover:hover){*,*::before,*::after{cursor:none!important}}
+@media(hover:none){#cm{display:none}}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="top">Sumukh Shandilya</div>
@@ -127,6 +130,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
  <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><a class="btn p" href="mailto:sumukhas2006@gmail.com">sumukhas2006@gmail.com</a><a class="btn" href="tel:+919686524366">+91 96865 24366</a><button id="up">Fly back to start</button></div>
 </section>
 </div>
+<canvas id="cm" aria-hidden="true"></canvas>
 <nav id="dots" aria-label="Sections"></nav>
 <div id="spacer"></div>
 
@@ -149,8 +153,8 @@ function fly(){
   const sx=Math.sin(i*1.9)*170-Math.sin(cam*1.9)*170,sy=Math.cos(i*1.3)*80-Math.cos(cam*1.3)*80,bk=Math.max(-5,Math.min(5,vel*120));s.style.transform=`translate3d(${sx}px,${sy}px,${(cam-i)*D}px) rotateY(${d*-16}deg) rotateZ(${bk+d*2}deg)`;s.style.opacity=o;s.style.visibility=o>.01?'visible':'hidden';s.style.pointerEvents=Math.abs(d)<.3?'auto':'none'});
  [...dots.children].forEach((b,i)=>b.classList.toggle('on',i==Math.round(cam)));
  const W=bg.width,H=bg.height,T=performance.now(),ac=css('--acc'),v=Math.min(.3,Math.abs(target-cam)*.5),cols=[ac,'#888888',ac];
- bx.clearRect(0,0,W,H);bx.globalAlpha=1;
- for(let i=0;i<3;i++){const a=T/4000+i*2.1,x=W*(.5+.4*Math.sin(a*.9+i)+mxp*.12),y=H*(.5+.35*Math.cos(a*.7)+myp*.12),g=bx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.45);g.addColorStop(0,cols[i]+'30');g.addColorStop(1,cols[i]+'00');bx.fillStyle=g;bx.fillRect(0,0,W,H)}
+ bx.clearRect(0,0,W,H);bx.globalAlpha=1;const dk=parseInt(css('--bg').slice(1,3),16)<128;
+ for(let i=0;i<3;i++){const a=T/4000+i*2.1,x=W*(.5+.4*Math.sin(a*.9+i)+mxp*.12),y=H*(.5+.35*Math.cos(a*.7)+myp*.12),g=bx.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.45);g.addColorStop(0,cols[i]+(dk?'55':'30'));g.addColorStop(1,cols[i]+'00');bx.fillStyle=g;bx.fillRect(0,0,W,H)}
  bx.fillStyle=ac;bx.strokeStyle=ac;const pr=[];
  for(const s of stars){const dz=((s.z-cam*.8-T/7000)%N+N)%N,k=1/(dz*.5+.2),x=W/2+s.x*W*.18*k-mxp*35*Math.min(k,2),y=H/2+s.y*W*.18*k-myp*35*Math.min(k,2);
   bx.globalAlpha=Math.min(.85,k/2.5)*(.7+.3*Math.sin(T/400+s.z*5));
@@ -230,4 +234,14 @@ function phys(){const W=ar.clientWidth,H=ar.clientHeight;
  for(const b of B)b.e.style.transform=`translate(${b.x-b.r}px,${b.y-b.h}px) rotate(${b.a}deg)`;
  requestAnimationFrame(phys)}
 phys();
+
+/* comet cursor */
+(()=>{const c=document.getElementById('cm'),x=c.getContext('2d'),N=30,pts=Array.from({length:N},()=>({x:-99,y:-99}));let tx=-99,ty=-99,hx=-99,hy=-99,dpr=1;
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr};fit();addEventListener('resize',fit);
+addEventListener('pointermove',e=>{if(hx<-50){hx=e.clientX;hy=e.clientY;pts.forEach(p=>{p.x=hx;p.y=hy})}tx=e.clientX;ty=e.clientY});
+function draw(){const dark=parseInt(css('--bg').slice(1,3),16)<128,rgb=dark?'226,226,232':'110,110,118';hx+=(tx-hx)*.55;hy+=(ty-hy)*.55;pts.unshift({x:hx,y:hy});pts.length=N;
+x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,innerWidth,innerHeight);if(hx<-50){requestAnimationFrame(draw);return}x.lineCap='round';
+for(let i=N-1;i>0;i--){const k=1-i/N;x.strokeStyle=`rgba(${rgb},${(k*k*.85).toFixed(3)})`;x.lineWidth=.6+4.2*k;x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[i-1].x,pts[i-1].y);x.stroke()}
+const g=x.createRadialGradient(hx,hy,0,hx,hy,11);g.addColorStop(0,`rgba(${rgb},.55)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.beginPath();x.arc(hx,hy,11,0,6.2832);x.fill();
+x.fillStyle=`rgba(${dark?'250,250,252':'90,90,98'},1)`;x.beginPath();x.arc(hx,hy,2.8,0,6.2832);x.fill();requestAnimationFrame(draw)}draw()})();
 </script></body></html>
