@@ -89,9 +89,20 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(max-width:760px){#list{grid-template-columns:1fr}.dm{grid-column:auto!important}}
 .tcur{display:inline-block;width:.07em;min-width:2px;height:.88em;background:currentColor;margin-left:.05em;vertical-align:-.06em;animation:tb 1s steps(1) infinite}@keyframes tb{50%{opacity:0}}
+#tour{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:8;width:min(760px,92vw);display:flex;gap:12px;align-items:flex-start;padding:11px 12px 11px 16px;border-radius:12px;background:rgba(14,14,16,.9);color:#e8e8ea;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 8px 30px rgba(0,0,0,.28);opacity:0;transition:opacity .9s}
+#tour.on{opacity:1}
+#tlog{flex:1;min-width:0;min-height:1.55em}
+#tlog .ln{display:block;opacity:.5;transition:opacity .4s}#tlog .ln:last-child{opacity:1}
+#tour .pr{font-weight:800;margin-right:.7em;color:#fff}
+#tpr{display:none}#tour.min #tpr{display:inline}#tour.min #tlog{display:none}
+#tmeta{display:flex;align-items:center;gap:8px;flex:none;font-size:11.5px}
+#ttm{padding:2px 9px;border:1px solid rgba(255,255,255,.28);border-radius:99px;font-variant-numeric:tabular-nums;white-space:nowrap}#ttm.done{border-color:#fff;color:#fff}
+#tx{width:22px;height:22px;padding:0;border-radius:50%;background:transparent;color:#e8e8ea;border:1px solid rgba(255,255,255,.28);font:600 13px/1 ui-monospace,Menlo,monospace;display:inline-flex;align-items:center;justify-content:center}#tx:hover{border-color:#fff}
+@media(max-width:900px){#tour{top:calc(env(safe-area-inset-top,0px) + 44px);font-size:11.5px}}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="top">Sumukh Shandilya</div>
+<div id="tour" role="status" aria-live="polite"><span class="pr" id="tpr" aria-hidden="true">&gt;_</span><div id="tlog"></div><div id="tmeta"><span id="ttm" title="Time spent on the landing page">&#9201; 0:00</span><button id="tx" aria-label="Minimise tour guide">&ndash;</button></div></div>
 <div id="scene">
 
 <section class="st hero" aria-label="Intro">
@@ -343,7 +354,7 @@ x.fillStyle=`rgba(${dark?'250,250,252':'90,90,98'},1)`;x.beginPath();x.arc(hx,hy
  const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),4000)})})();
 
 /* hero typewriter */
-(()=>{const box=document.querySelector('.hero>div:first-child');if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(()=>{const box=document.querySelector('.hero>div:first-child');if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches){window.__heroDone=true;return}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),kids=[...box.children];
 (document.fonts?document.fonts.ready:Promise.resolve()).then(async()=>{
  const hs=kids.map(k=>k.offsetHeight);kids.forEach((k,i)=>k.style.minHeight=hs[i]+'px');
@@ -357,5 +368,37 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),kids=[...box.children];
   it.n.parentNode.insertBefore(cur,it.n.nextSibling);
   for(let i=1;i<=it.t.length;i++){it.n.nodeValue=it.t.slice(0,i);const c=it.t[i-1];await sleep(it.d*(c===' '?1.3:.7+Math.random()*.7)+(/[.,]/.test(c)?120:0))}
   await sleep(it.chip?140:it.d>70?380:260)}
+ window.__heroDone=true;document.dispatchEvent(new Event('herodone'));
  await sleep(4500);cur.remove();kids.forEach(k=>k.style.minHeight='')})})();
+
+/* tour agent */
+(()=>{const box=document.getElementById('tour'),log=document.getElementById('tlog'),tm=document.getElementById('ttm'),xb=document.getElementById('tx');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,sleep=ms=>new Promise(r=>setTimeout(r,ms)),fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const T=Array(7).fill(0);window.tourTimes=T;let landed=false,landing=0,welcomed=false,shown=0,token=0,busy=false,enter=Date.now(),lastAct=0,visit=0,nudged=-1;const IDLE=window.__tourIdle||30000,NEXT=['About','Timeline','Projects','Research','Toolbox','Contact'];['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>lastAct=Date.now(),{passive:true}));const seen=new Set(),MAXL=innerWidth<760?2:4;
+const cur=document.createElement('span');cur.className='tcur';cur.setAttribute('aria-hidden','true');
+function newLine(){const d=document.createElement('span');d.className='ln';const p=document.createElement('span');p.className='pr';p.textContent='>_';const t=document.createTextNode('');d.append(p,t,cur);log.append(d);while(log.children.length>MAXL)log.firstChild.remove();return t}
+async function type(text,my){const t=newLine();for(let i=1;i<=text.length;i++){if(my!==token||rm||box.classList.contains('min')){t.nodeValue=text;return}t.nodeValue=text.slice(0,i);const c=text[i-1];await sleep(24*(c===' '?1.2:.6+Math.random()*.8)+(/[.,:;!?]/.test(c)?110:0))}t.nodeValue=text}
+async function say(lines,clear){const my=++token;busy=true;if(clear)log.textContent='';for(const l of lines){if(my!==token)return false;await type(typeof l==='function'?l():l,my);if(my!==token)return false;await sleep(rm?0:550)}busy=false;enter=Date.now();return true}
+const WELCOME=["Welcome! Sumukh's portfolio: ML, backend and research work, as a 3D fly-through.",
+"Easy to miss: wipe your cursor over the photo. The sound toggle is bottom right.",
+"Next: About, Timeline, Projects, Research, Toolbox, Contact. I'm timing this page.",
+()=>`You've spent ${fmt(T[0])} here. No rush: whenever you're ready, please scroll down or press ↓.`];
+const TIPS={1:"Page 2 of 7: the numbers behind the degree. Take your time.",
+2:"Page 3 of 7: click anywhere on the timeline to draw the next stretch of the path.",
+3:"Page 4 of 7: drag the cylinder (or use Prev/Next) to browse the projects.",
+4:"Page 5 of 7: click the big 93.04% and watch it get compromised, then restored.",
+5:"Page 6 of 7: flick the chips around, or switch to List for everything by domain."};
+function start(){if(welcomed)return;welcomed=true;say(WELCOME,true)}
+function onPage(r){welcomed=true;const L=[];
+ if(r>0&&!landed){landed=true;landing=T[0];tm.textContent='\u2713 landing '+fmt(landing);tm.classList.add('done');L.push(`Logged ${fmt(landing)} on the landing page. Thanks for sticking around!`)}
+ if(r===0){if(seen.has(0)||!landed)return;seen.add(0);L.push("Back at the start. Scroll down whenever you're ready.")}
+ else if(!seen.has(r)){seen.add(r);if(r===6){L.push("Last page. Thanks for the tour! Email, call, or fly back to start.");L.push(()=>`Tour time so far: ${fmt(T.reduce((a,b)=>a+b,0))} (landing page: ${fmt(landing)}).`)}else L.push(TIPS[r])}
+ if(L.length)say(L,true)}
+setInterval(()=>{if(document.hidden)return;const i=Math.max(0,Math.min(6,Math.round(cam)));T[i]++;if(!landed)tm.textContent='\u23F1 '+fmt(T[0])},1000);
+setInterval(()=>{const r=Math.round(cam);if(r!==shown&&Math.abs(cam-r)<.05&&Math.abs(vel)<.003){shown=r;visit++;enter=Date.now();onPage(r)}},200);
+setInterval(()=>{const r=Math.round(cam);if(document.hidden||!welcomed||busy||box.classList.contains('min')||r!==shown||r>=6||nudged===visit)return;if(Date.now()-Math.max(enter,lastAct)>IDLE){nudged=visit;say([`Still here? Next up: ${NEXT[r]}. Scroll down or press \u2193 whenever you're ready.`],false)}},1000);
+xb.addEventListener('click',()=>{const m=box.classList.toggle('min');xb.innerHTML=m?'+':'&ndash;';xb.setAttribute('aria-label',m?'Open tour guide':'Minimise tour guide')});
+xb.addEventListener('pointerdown',e=>e.stopPropagation());
+newLine();setTimeout(()=>box.classList.add('on'),500);
+if(window.__heroDone)setTimeout(start,800);else{document.addEventListener('herodone',()=>setTimeout(start,700),{once:true});setTimeout(start,32000)}})();
 </script></body></html>
