@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20x=%223%22%20y=%223%22%20width=%2258%22%20height=%2258%22%20rx=%2214%22%20fill=%22%23111%22%20stroke=%22%238a8a8a%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M17%2022l15%2010-15%2010%22%20fill=%22none%22%20stroke=%22%23f0f0f0%22%20stroke-width=%226%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M36%2044h13%22%20stroke=%22%23f0f0f0%22%20stroke-width=%226%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <title>Sumukh Shandilya – ML and backend engineer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
@@ -87,6 +88,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 #list.in .tg{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*80ms + 180ms + var(--j)*22ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(max-width:760px){#list{grid-template-columns:1fr}.dm{grid-column:auto!important}}
+.tcur{display:inline-block;width:.07em;min-width:2px;height:.88em;background:currentColor;margin-left:.05em;vertical-align:-.06em;animation:tb 1s steps(1) infinite}@keyframes tb{50%{opacity:0}}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="top">Sumukh Shandilya</div>
@@ -339,4 +341,21 @@ x.fillStyle=`rgba(${dark?'250,250,252':'90,90,98'},1)`;x.beginPath();x.arc(hx,hy
 (()=>{const a=document.getElementById('resume');a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}});a.addEventListener('click',async e=>{e.preventDefault();const bin=atob(a.dataset.pdf),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const blob=new Blob([u],{type:'application/pdf'}),name='Sumukh_Shandilya_Resume.pdf';
  try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});return}}catch(err){if(err&&err.code==='declined')return}
  const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),4000)})})();
+
+/* hero typewriter */
+(()=>{const box=document.querySelector('.hero>div:first-child');if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),kids=[...box.children];
+(document.fonts?document.fonts.ready:Promise.resolve()).then(async()=>{
+ const hs=kids.map(k=>k.offsetHeight);kids.forEach((k,i)=>k.style.minHeight=hs[i]+'px');
+ const items=[],tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;
+ while(n=tw.nextNode()){if(!n.nodeValue.trim())continue;const el=n.parentElement,chip=el.closest('.chip');items.push({n,t:n.nodeValue,chip,d:el.closest('h1')?95:chip?42:el.closest('.hint')?24:30});n.nodeValue=''}
+ items.forEach(i=>{if(i.chip)i.chip.style.visibility='hidden'});
+ const cur=document.createElement('span');cur.className='tcur';cur.setAttribute('aria-hidden','true');
+ await sleep(500);let lastChip=null;
+ for(const it of items){
+  if(it.chip){it.chip.style.visibility='';if(lastChip!==it.chip)await sleep(120);lastChip=it.chip}
+  it.n.parentNode.insertBefore(cur,it.n.nextSibling);
+  for(let i=1;i<=it.t.length;i++){it.n.nodeValue=it.t.slice(0,i);const c=it.t[i-1];await sleep(it.d*(c===' '?1.3:.7+Math.random()*.7)+(/[.,]/.test(c)?120:0))}
+  await sleep(it.chip?140:it.d>70?380:260)}
+ await sleep(4500);cur.remove();kids.forEach(k=>k.style.minHeight='')})})();
 </script></body></html>
