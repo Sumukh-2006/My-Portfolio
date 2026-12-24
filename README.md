@@ -29,8 +29,8 @@ My personal website. Instead of scrolling down a page, you fly through seven sto
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h3>Made to be played with</h3>Spin the project wheel, flick the skills around, or break the big research number.</td>
-    <td width="33%" valign="top"><h3>A guide at the top</h3>A small terminal types tips as you go, so nothing gets missed.</td>
+    <td width="33%" valign="top"><h3>Made to be played with</h3>Kill a server in the fraud pipeline, hack an AI agent, or flick the skills around.</td>
+    <td width="33%" valign="top"><h3>A guide at the top</h3>A small character shares 21 facts across the site and can play with each page for you.</td>
     <td width="33%" valign="top"><h3>Works your way</h3>Scroll or use the arrow keys, on a phone or a laptop, in light or dark mode.</td>
   </tr>
 </table>
@@ -42,7 +42,9 @@ My personal website. Instead of scrolling down a page, you fly through seven sto
   <img src="docs/assets/flow-light.svg" width="100%" alt="Scrolling moves a camera, which drives CSS 3D pages and canvas effects">
 </picture>
 
-Everything lives in one file, [`index.html`](index.html), with no framework and no build step.
+The page is one file, [`index.html`](index.html), with images, videos and the resume in [`assets/`](assets). No framework and no build step.
+
+Every stop has its own link, such as [`#projects`](https://sumukhshandilya.vercel.app/#projects) or [`#research`](https://sumukhshandilya.vercel.app/#research). The fraud pipeline page is at [`#fraud`](https://sumukhshandilya.vercel.app/#fraud).
 
 ## Run it locally
 
