@@ -305,9 +305,9 @@ requestAnimationFrame(parts);
 
 /* 6. cylinder carousel */
 const PR=[['Fraud Monitoring System','Nov 2026','Kafka, PySpark Streaming, Iceberg, HDFS','Turned 2,000 transactions into 1,990 decisions and 129 alerts in near real time. Survived Spark executor and driver failures with 0 mismatches against ground truth.','https://github.com/Sumukh-2006/Distributed-Fraud-Monitoring-System'],
-['InternTrack','Oct 2026','Next.js, PostgreSQL, pgvector, MongoDB','Campus placement platform with 3 portals. Row-locking procedures stop offer races and interview double-booking. Matches blend skills (60%) with pgvector similarity (40%). 40 automated tests.','https://github.com/Sumukh-2006/DBMS_Mini-Project'],
-['Hospital Management System','Oct 2026','C++17, SQLite, GitHub Actions','Led a 4-person Agile team through 2 sprints. Role-based console app with transactional 15-minute slot booking, gated by cppcheck and Valgrind in CI.','https://github.com/Sumukh-2006/SE-Mini-Project_Team-H-12'],
-['GigKavach','Jan–Feb 2026','FastAPI, React, XGBoost, Razorpay','Zero-touch income protection for gig workers, live on AWS EC2. Scores disruption per pincode every 300 s, and an Isolation Forest flags GPS spoofing.','https://github.com/Sumukh-2006/DEVTrails'],
+['InternTrack','Oct 2026','Next.js, PostgreSQL, pgvector, MongoDB','Campus placement platform with 3 portals. Row-locking procedures stop offer races and interview double-booking. Matches blend skills (60%) with pgvector similarity (40%). 40 automated tests.','https://github.com/Sumukh-2006/InternTrack'],
+['Hospital Management System','Oct 2026','C++17, SQLite, GitHub Actions','Led a 4-person Agile team through 2 sprints. Role-based console app with transactional 15-minute slot booking, gated by cppcheck and Valgrind in CI.','https://github.com/Sumukh-2006/CareConsole'],
+['GigKavach','Jan–Feb 2026','FastAPI, React, XGBoost, Razorpay','Zero-touch income protection for gig workers, live on AWS EC2. Scores disruption per pincode every 300 s, and an Isolation Forest flags GPS spoofing.','https://github.com/Sumukh-2006/GigKavach'],
 ['More on GitHub','Always shipping','github.com/Sumukh-2006','Code, experiments and the research repo live on my profile.','https://github.com/Sumukh-2006']];
 const cyl=$('#cyl'),R=Math.round(145/Math.tan(Math.PI/5))+40,A=360/PR.length;let rot=0,rt=0,drag=0,lx=0,hov=0;
 PR.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.style.transform=`rotateY(${i*A}deg) translateZ(${R}px)`;
