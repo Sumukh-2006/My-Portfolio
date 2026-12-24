@@ -753,8 +753,20 @@ async function say(t){const my=++token;$('#tsr').textContent=t;tally();if(RM){tx
 function fact(){if(page<0)return;if(got.size===all&&!party){party=true;say(DONE);warp();return}const F=FACTS[page],n=F.findIndex((_,i)=>!got.has(page+'.'+i));at[page]=n>=0?n:(at[page]+1)%F.length;got.add(page+'.'+at[page]);say(F[at[page]])}
 const greet=()=>{if(!said&&page===0){said=true;say(HI)}else fact()};
 function set(m){box.classList.toggle('min',m);face.setAttribute('aria-expanded',!m);tally()}
-const flip=()=>{const m=!box.classList.contains('min');set(m);if(m){token++;face.classList.remove('talk');face.focus()}else greet()};
-if(innerWidth<1100)set(true);face.onclick=flip;$('#tx').onclick=flip;$('#tn').onclick=fact;ta.onclick=()=>ACT[page][1]();
+/* opening: the face travels from its corner to its place, then the bar unrolls out of it. Closing: it hops back */
+function move(m){const a=face.getBoundingClientRect();set(m);if(RM)return;const b=face.getBoundingClientRect(),r=box.getBoundingClientRect(),off=`${a.left-b.left}px ${a.top-b.top}px`;
+ if(m){box.animate([{translate:off},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.3,1.2,.4,1)'});return}
+ const ball=`inset(${b.top-r.top-3}px ${r.right-b.right-3}px ${r.bottom-b.bottom-3}px ${b.left-r.left-3}px round 30px)`;
+ box.animate([{translate:off,clipPath:ball,easing:'cubic-bezier(.5,0,.2,1)'},{translate:'0 0',clipPath:ball,offset:.5,easing:'cubic-bezier(.2,.9,.2,1)'},{translate:'0 0',clipPath:'inset(-40px -40px -40px -40px round 18px)'}],{duration:1150});
+ face.animate([{rotate:'0deg'},{rotate:'-360deg'}],{duration:575,easing:'cubic-bezier(.5,0,.2,1)'})}
+const open=()=>{txt.textContent='';move(false);setTimeout(()=>{if(!box.classList.contains('min'))greet()},RM?0:850)};
+/* waiting: stay a face while the hero types; on wide screens it then opens by itself, unless the visitor got there first */
+let waiting=true;
+const flip=()=>{waiting=false;if(box.classList.contains('min'))open();else{token++;face.classList.remove('talk');move(true);face.focus()}};
+set(true);face.onclick=flip;$('#tx').onclick=flip;$('#tn').onclick=fact;ta.onclick=()=>ACT[page][1]();
 if(!RM)addEventListener('pointermove',e=>{const r=face.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(4.5,d/22);face.style.setProperty('--ex',x/d*k+'px');face.style.setProperty('--ey',y/d*k+'px')},{passive:true});
-setInterval(()=>{const r=Math.round(cam);if((!window.__heroDone&&r===0)||sheet.open)return;box.classList.add('on');if(r!==page&&Math.abs(cam-r)<.05&&Math.abs(vel)<.003){page=r;ta.textContent=ACT[r][0];if(box.classList.contains('min')){tally();if(!RM)face.animate([{transform:'none'},{transform:'translateY(-7px)'},{transform:'none'}],{duration:380,easing:'ease-out'})}else greet()}},200)})();
+const land=r=>{page=r;ta.textContent=ACT[r][0];tally()};
+setInterval(()=>{const r=Math.round(cam);if(sheet.open)return;box.classList.add('on');const still=Math.abs(cam-r)<.05&&Math.abs(vel)<.003,fresh=still&&r!==page;if(fresh)land(r);
+ if(waiting){if(!still||(r===0&&!window.__heroDone))return;waiting=false;if(innerWidth>=1100){open();return}}
+ if(fresh){if(!box.classList.contains('min'))greet();else if(!RM)face.animate([{transform:'none'},{transform:'translateY(-7px)'},{transform:'none'}],{duration:380,easing:'ease-out'})}},200)})();
 </script></body></html>
