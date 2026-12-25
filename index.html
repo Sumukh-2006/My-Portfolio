@@ -207,6 +207,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .dci .sc{display:flex;align-items:baseline;gap:16px}.dci .sc b{font:800 clamp(3rem,9vh,4.6rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;min-width:1.9ch;font-variant-numeric:tabular-nums}
 .dci .mt{position:relative;height:14px;border-radius:9px;border:1.5px solid var(--fg);margin:10px 0 16px}.dci .mt i{display:block;height:100%;border-radius:6px;background:var(--fg);opacity:.45;transition:width .35s,opacity .3s}.dci.hit .mt i{opacity:1}.dci .mt u{position:absolute;left:65%;top:-7px;bottom:-7px;border-left:3px solid var(--fg)}
 .dci label{display:grid;grid-template-columns:10.5em 1fr 3em;gap:12px;align-items:center;font-size:.98rem;padding:3px 0}.dci em{font-style:normal;text-align:right}.dci input{width:100%;accent-color:var(--fg);touch-action:pan-y}
+.mg3{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:9px 10px;align-items:center}.mg3>b{font:700 1.15rem 'Bricolage Grotesque',sans-serif;text-align:center}.mg3>span{padding-right:6px}.mg3 button,.mg3 output{display:block;width:100%;padding:10px 4px;border-radius:12px;font:500 1rem ui-monospace,Menlo,Consolas,monospace;text-align:center;transition:background .2s,color .2s}.mg3 button{background:transparent;color:var(--fg);border:1.5px solid var(--line);cursor:pointer}.mg3 button:hover{border-color:var(--fg)}.mg3 .on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.mg3 output{border:1.5px solid transparent}.mg3 output.bad{border:1.5px dashed var(--fg);font-weight:700}
 .crt .lb{display:flex;justify-content:space-between;gap:10px;font-size:1rem}.crt .lb b{font:700 1.25rem 'Bricolage Grotesque',sans-serif}.crt .bx{position:relative;display:flex;height:clamp(64px,13vh,110px);margin:12px 0;border:1.5px solid var(--fg);border-radius:16px;overflow:hidden}.crt .bx i{display:block;height:100%;background:var(--fg);transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .3s}.crt .bx i+i{background:repeating-linear-gradient(135deg,var(--fg) 0 3px,transparent 3px 9px)}.crt .bx u{position:absolute;top:0;bottom:0;left:66.667%;border-left:3px dashed var(--fg);mix-blend-mode:normal}.crt.dead .bx i{opacity:.25}.crt.miss .bx{outline:3px solid var(--fg);outline-offset:3px}
 /* enlarged gallery image */
 #zm{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 3vw 24px;background:var(--bg);color:var(--fg)}#zm[hidden]{display:none}
@@ -252,7 +253,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
  #deck{height:min(500px,60vh);min-height:400px}.pj{grid-template-columns:1fr;grid-template-rows:1fr 34%;width:80vw}.pj .tx{padding:20px 20px 0;gap:8px}.pj p{font-size:.95rem}.pj .im{margin:14px -30px -20px 20px}.term{font-size:11px;padding:12px}
  #names .nm{display:none}.res{gap:8px;grid-template-columns:1fr}.res .long{display:none}#gm{height:32vh}.res .ag{width:44px;height:44px;margin:-22px 0 0 -22px}.ag i{width:36px;height:36px;left:4px;top:4px;font-size:.8rem}.ag span{top:42px;font-size:.7rem;padding:0 2px}.res h2{font-size:1.65rem}.res .huge{font-size:2.7rem}.res p{font-size:.96rem!important;margin:8px 0!important}.res .huge+p{margin:2px 0!important}.res .btn,.res button{padding:8px 13px;font-size:.93rem}.res .cta{margin-top:8px!important}.res .ctl{gap:6px}.res .ctl button{padding:7px 11px;font-size:.88rem}#ns{font-size:.88rem;margin-top:2px}
  .sim{padding:12px 14px;border-radius:20px}.sim .out,.sl .duo .sim .out{min-height:4.2em;font-size:.95rem;line-height:1.4;margin:8px 0}.sim .cap{font-size:.8rem;margin-top:8px}.sim .btn2{padding:7px 11px;font-size:.88rem}.sl .duo .sim canvas{height:25vh}.duo{grid-template-columns:1fr;gap:18px}.sl .duo h2{font-size:2rem;max-width:none}.duo .cta{margin-top:12px}.sl .duo h2+.lead{margin-top:12px}.sl .duo .lead{font-size:.98rem;line-height:1.4}.dci label{grid-template-columns:9.2em 1fr 2.4em;gap:8px;font-size:.88rem;padding:1px 0}.dci .sc b{font-size:2.6rem}.race{gap:18px}.ln2{grid-template-columns:3em 1fr 6em;gap:8px;font-size:.88rem}#shc{--w:88vw}.arch{flex-direction:column;align-items:stretch;gap:22px;margin:14px 0}.arch .col{flex-direction:row;gap:10px}.arch .no{flex:1;padding:9px 8px;border-radius:12px}.arch .no span{display:none}.sim canvas{height:36vh}.sl{padding-bottom:84px}.sl h3{margin-bottom:.3em}.facts{grid-template-columns:1fr;gap:10px}.facts b{font-size:1rem;margin:0}.facts p{font-size:.92rem}.sl .lead{font-size:1rem}.gal{grid-template-columns:1fr;gap:12px}.gal .big1{height:38vh}.th{flex-direction:row}.th button{flex:1;height:64px}.demo{width:100%;height:auto}#shn .tb{display:none}#shn .ct{display:block}#shn .nx{right:12px}#shn .nx span{display:none}#shn{justify-content:flex-start;padding-left:14px}}
-@media(max-width:760px){.sl .duo .role{margin-top:12px}.sl .duo .role+.lead{margin-top:8px}.sl .role span{font-size:.94rem;margin-top:1px}#n2{height:22vh}}
+@media(max-width:760px){.mg3{gap:8px}.mg3 button,.mg3 output{font-size:.86rem;padding:10px 2px}.sl .duo .role{margin-top:12px}.sl .duo .role+.lead{margin-top:8px}.sl .role span{font-size:.94rem;margin-top:1px}#n2{height:22vh}}
 @media(max-width:760px) and (max-height:720px){.st{height:calc(100vh - 116px);gap:8px}.photo{width:23vh}.hero .chips{display:none}.ib{height:38px}.hero h1{font-size:2.6rem}.hero p{margin:6px 0}.cta .btn{padding:9px 13px;font-size:.93rem}
  #aboutSec{gap:18px}.ab .n{font-size:3.2rem}.intro{font-size:1rem}.ms{font-size:.9rem}.ms div{padding-bottom:12px}
  .res h2{font-size:1.45rem}.res .huge{font-size:2.1rem}.res p{font-size:.88rem!important;line-height:1.4}.res .ctl{gap:6px}.res .ctl button{padding:7px 10px;font-size:.86rem}#ns{min-height:2.8em}#gm{height:23vh}.res .role b,.sl .role b{font-size:1.1rem}.res .role span,.sl .role span{font-size:.84rem;margin-top:0}.sl .duo .role{margin-top:12px}.sl .duo .role+.lead{margin-top:8px}#ns{font-size:.82rem;line-height:1.35}#deck{min-height:350px}}
@@ -298,7 +299,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
   <div class="on"><b>Aug 2024</b>Joined PES University. Earned the CNR Rao and MRD scholarships.</div>
   <div><b>Mar–Apr 2026</b>Built the backend for GigKavach, insurance for gig workers, in a team of 4.</div>
   <div><b>Jul 2026</b>Became a Research Associate at the CCBD-CDSAML Lab.</div>
-  <div><b>Oct–Dec 2026</b>Built InternTrack (team of 2), a fraud pipeline (team of 3) and MicroCrate.</div>
+  <div><b>Oct–Dec 2026</b>Built InternTrack (team of 2), a fraud pipeline (team of 3), MicroCrate and CommitCraft.</div>
  </div>
 </section>
 
@@ -521,12 +522,21 @@ alpha  running         1.0M
 $ dmesg
 hard limit: id=mem
 <s>rss=41992192
-limit=41943040, killed</s></div>`;
+limit=41943040, killed</s></div>`,TREE=`<div class="term">$ craft merge greeting
+<s>Merged greeting as ec4a092</s>
+
+$ git log --graph --oneline -3
+<s>*   ec4a092 Merge branch 'greeting'</s>
+|\\
+| * f07f92c Friendlier hello
+* | b09983e Friendlier goodbye
+|/</div>`;
 const PR=[
 {id:'fraud',n:'Fraud Monitor',when:'Nov 2026, team of 3',p:'Catches suspicious payments as they stream in. We killed its servers mid-run and every decision still matched.',cta:'Break it yourself',repo:GH+'Distributed-Fraud-Monitoring-System',im:'<img src="assets/fraud.webp" alt="Fraud dashboard with decision and rule charts" draggable="false">'},
 {id:'interntrack',n:'InternTrack',when:'Oct 2026, team of 2',p:'Runs a campus placement season. The database itself stops double-booked interviews and offer races.',cta:'Look inside',live:'https://dbms-mini-project-sand.vercel.app',repo:GH+'InternTrack',im:'<img src="assets/interntrack.webp" alt="Application board with stages from applied to accepted" draggable="false">'},
 {id:'microcrate',n:'MicroCrate',when:'Dec 2026',p:'A tiny Docker, built from raw Linux system calls. Its own kernel module stops programs that use too much memory.',cta:'Look inside',repo:GH+'MicroCrate',im:TERM},
-{id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'}];
+{id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'},
+{id:'commitcraft',n:'CommitCraft',when:'Dec 2026',p:'A working Git, written in C. It clones from GitHub, merges branches, and real Git can carry on where it stops.',cta:'Try a merge',repo:GH+'CommitCraft',im:TREE}];
 const deck=$('#deck'),names=$('#names');let pos=0,pt=0,dn=0,dx0=0,p0=0,moved=0;
 PR.forEach((p,i)=>{const e=document.createElement('article');e.className='pj';
  e.innerHTML=`<div class="tx"><h3>${p.n}</h3><div class="by">${p.when}</div><p>${p.p}</p><div class="go"><button class="btn p" data-sheet="${p.id}">${p.cta}</button>${p.live?`<a class="btn" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}<a class="btn" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.n} code on GitHub">Code</a></div></div><div class="im">${p.im}</div>`;deck.append(e);p.el=e;
@@ -562,6 +572,11 @@ microcrate:{h:'What does Docker actually do?',lead:'A small container runtime fo
  arch:[[['Command line','start, run, exec, stop']],[['Supervisor','One event loop']],[['Containers','Private files and network']],[['Memory limits','Kernel module or cgroups'],['System call filter','Blocks 39 risky calls'],['Log buffer','']]],
  facts:[['Result','72 automated tests, run inside a real Ubuntu kernel on every push'],['My work','Built the supervisor, kernel module, system call filter, exec and the test suite'],['Measured','CPU shares within 1.4 points of what Linux\u2019s own weights predict']],
  proof:[['microcrate-run','Two processes pass the limit together, so the kernel module stops their container. Real output, with some columns left out.',1],['microcrate-limits','Measured in a virtual machine: CPU shares follow Linux\u2019s own weights, and checking memory late lets a program slip past.'],['microcrate-tests','Part of a real test run, inside an Ubuntu kernel started just for the tests.',1]]},
+commitcraft:{h:'How does Git remember everything?',lead:'A version control system in C that uses Git\u2019s own file format. Both programs can work on the same repository, commit by commit.',
+ how:'Every file, folder and commit is stored under a hash of its contents, so nothing is saved twice. Older versions are packed as small differences. Branches only move if nobody else moved them first.',
+ arch:[[['Working files','What you edit']],[['Index','What goes in next']],[['Commits','Snapshots, named by hash'],['Branches','Names for commits']],[['Packs','Stored as differences'],['GitHub','Clone and fetch over HTTPS']]],
+ facts:[['Result','37,440 random steps run in both programs gave the same commit ids, index and status'],['Crash safety','Stopped at each of 109 write steps, and the repository was never left broken'],['Not covered','SSH, submodules, shallow clones, rename tracking and SHA-1 collision checks']],
+ proof:[['commitcraft-session','A clean merge made by craft and read back by Git, then one that needs a person to decide. Real output.',1],['commitcraft-speed','Measured on the Redis repository: 109,960 objects and 13,529 commits, on an Apple M5. Git also checks for SHA-1 attacks while cloning, which craft does not.'],['commitcraft-tests','Part of a real test run. The tests compare craft with Git, cut off its writes and attack it.',1]]},
 gigkavach:{h:'Bad weather shouldn\u2019t cost a day\u2019s pay.',lead:'Income protection for delivery workers. It detects disruption in each pincode and starts a payout with no claim form.',
  how:'Weather, air quality and news signals feed an engine that scores each pincode every 300 seconds. If a live feed fails, it falls back to backup data. Models then set the payout and check for fraud.',
  arch:[[['Weather and air','Live data feeds'],['News alerts','Read by an NLP model']],[['Score engine','Rates each pincode']],[['ML models','Set payout, spot fraud']],[['WhatsApp','Tells the worker'],['UPI','Pays the worker']]],
@@ -577,10 +592,12 @@ const SIM=`<div class="sim"><canvas id="sim" role="img" aria-label="Payments flo
 /* a small thing to try on every intro slide: [markup, start] */
 const card=(body,ctl,cap)=>`<div class="sim">${body}<p class="out" id="so" role="status"></p><div class="ctl">${ctl.map(([i,t])=>`<button class="btn2" id="${i}">${t}</button>`).join('')}</div><p class="cap">${cap}</p></div>`;
 const FEED=[['Rain and floods',30],['Air quality',20],['Heat',20],['Strikes and unrest',20],['Delivery app outages',10]];
+const MG=[['title','Notes','Ideas','Plans'],['by','me','you','us'],['size','10','12','25'],['tag','new','hot','old']];
 const DEMO={fraud:[SIM,()=>pipeline()],
 interntrack:[card(`<div class="race">${['Asha','Ravi'].map(n=>`<div class="ln2"><b>${n}</b><div class="tk"><i></i></div><span></span></div>`).join('')}<div class="seat"><b>Last seat</b><span id="st"></span></div></div>`,[['rg','Both click accept'],['rl','Row lock on'],['rr','Start over']],'A simplified animation of the accept-offer procedure, with made-up students.'),race],
 gigkavach:[card(`<div class="dci"><div class="sc"><b id="dn"></b><span id="dt"></span></div><div class="mt"><i id="db"></i><u></u></div>${FEED.map(([n,w],i)=>`<label><span>${n}</span><input type="range" min="0" max="100" value="0" data-w="${w}"><em>${w}%</em></label>`).join('')}</div>`,[['d1','Heavy rain only'],['d2','Storm and strike'],['d3','Declare a disaster']],'Uses the weights and the 65-point line from the project code. Percentages show how much each signal counts.'),score],
 microcrate:[card(`<div class="crt"><div class="lb"><span>In use: <b id="mu"></b></span><span>Guard sees: <b id="mg"></b></span></div><div class="bx"><i></i><i></i><u></u></div><div class="lb"><span>Program</span><span>Its child</span><span>Limit 64 MiB</span></div></div>`,[['m1','Program +8'],['m2','Child +8'],['mk','Count children: on'],['mr','Start over']],'A simplified model of a real bug I found and fixed. Turn counting off to see it.'),crates],
+commitcraft:[card(`<div class="mg3"><b></b><b>Yours</b><b>Theirs</b><b>Merged</b>${MG.map((l,i)=>`<span>${l[0]}</span><button data-r="${i}" data-c="0"></button><button data-r="${i}" data-c="1"></button><output></output>`).join('')}</div>`,[['g1','Change different lines'],['g2','Change the same line'],['g3','Start over']],'A small model of a three-way merge. Click a value to change it on that side.'),merge3],
 containment:[card('<canvas id="n2" role="img" aria-label="Network of 32 AI agents in four groups. Hacking one spreads trouble along the links."></canvas>',[['h2','Hack a random agent'],['k2','Containment on']],'A simplified model. Turn containment off to see the difference.'),()=>{$('#so').textContent='Click any agent to hack it.';$('#k2').setAttribute('aria-pressed',true);agentNet($('#n2'),$('#so'),$('#h2'),$('#k2'),()=>sheet.open&&slide===0)}]};
 function race(){const L=[...shc.querySelectorAll('.ln2')],go=$('#rg'),lk=$('#rl'),st=$('#st'),out=$('#so');let lock=true,T=[];
  const at=(ms,f)=>T.push(setTimeout(f,RM?0:ms)),mv=(l,x,t)=>{l.querySelector('i').style.left=x+'%';if(t!==undefined)l.querySelector('span').textContent=t};
@@ -604,6 +621,16 @@ function crates(){const L=64,B=shc.querySelector('.crt'),I=B.querySelectorAll('.
  const init=()=>{u=[8,8];draw()};
  a.onclick=()=>{u[0]+=8;draw()};b.onclick=()=>{u[1]+=8;draw()};
  k.setAttribute('aria-pressed',true);k.onclick=()=>{all=!all;k.textContent='Count children: '+(all?'on':'off');k.setAttribute('aria-pressed',all);init()};$('#mr').onclick=init;init()}
+/* three-way merge: neighbouring changed lines form one block, and a block both sides changed differently is a conflict, as in Git */
+function merge3(){const G=shc.querySelector('.mg3'),K=[...G.querySelectorAll('button')],O=[...G.querySelectorAll('output')],out=$('#so');let u;
+ const draw=()=>{const ch=u.map(([a,b])=>a||b),bad=[];for(let i=0;i<4;i++)if(ch[i]){let j=i;while(j<3&&ch[j+1])j++;const R=u.slice(i,j+1);if(R.some(k=>k[0])&&R.some(k=>k[1]))for(let k=i;k<=j;k++)bad[k]=1;i=j}
+  K.forEach(e=>{const i=+e.dataset.r,c=+e.dataset.c,on=u[i][c];e.textContent=MG[i][on?2+c:1];e.className=on?'on':'';e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',`${c?'Their':'Your'} ${MG[i][0]}: ${e.textContent}`)});
+  O.forEach((e,i)=>{e.textContent=bad[i]?'conflict':MG[i][u[i][0]?2:u[i][1]?3:1];e.className=bad[i]?'bad':ch[i]?'on':''});
+  const n=ch.filter(Boolean).length,both=u.some(([a,b])=>a&&b),y=u.some(k=>k[0]),t=u.some(k=>k[1]);
+  out.textContent=bad.some(Boolean)?both?'Both sides changed the same line in different ways. Only a person can choose, so the merge stops and asks.':'The two changes touch neighbouring lines. Git treats that as one spot, so it stops and asks.':y&&t?'Each side changed a different part, so the merge keeps both. Nobody loses work.':n?`Only ${y?'you':'they'} changed something, so the merge takes it.`:'Two people start from the same file. Click a value to change it.'};
+ const set=a=>{u=a.map(k=>[...k]);draw()},no=[0,0];
+ K.forEach(e=>e.onclick=()=>{const k=u[e.dataset.r],c=e.dataset.c;k[c]=k[c]?0:1;draw()});
+ $('#g1').onclick=()=>set([[1,0],no,[0,1],no]);$('#g2').onclick=()=>set([[1,1],no,no,no]);$('#g3').onclick=()=>set([no,no,no,no]);set([no,no,no,no])}
 function openSheet(id){const q=INFO[id],p=PR.find(k=>k.id===id);if(!q)return;if(p)pick(PR.indexOf(p));if(stopSim){stopSim();stopSim=null}
  const n=ORDER.findIndex(o=>o[0]===id),nx=ORDER[(n+1)%ORDER.length];cur=n;
  const links=p?(p.live?`<a class="btn p" href="${p.live}" target="_blank" rel="noopener">Open the live demo</a>`:'')+`<a class="btn${p.live?'':' p'}" href="${p.repo}" target="_blank" rel="noopener">View the code</a>`:`<a class="btn p" href="${GH}Structural-Containment-in-LLM-Multi-Agent-Systems" target="_blank" rel="noopener">GitHub</a>`;
@@ -741,8 +768,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),kids=[...box.children];
 const FACTS=[
 ["This whole site is one hand-built HTML file. No framework and no build step.","The stars you fly through are drawn live. They are not a video.","Sumukh's name gets thinner when a cursor comes close, letter by letter."],
 ["There are exactly 550 dots here. The plus sign is still growing.","At 20 minutes a problem, 550 problems is 183 hours. That's over a week without sleep.","350 GitHub contributions a year is about one every 25 hours."],
-["From first day at PES to joining a research lab took 23 months.","Every project on this path was a team effort, in teams of 2, 3 or 4.","The last stop holds three projects, all finished within two months."],
-["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","MicroCrate starts a throwaway Linux kernel just to run its 72 tests.","The fraud pipeline lost its driver mid-run and still got all 1,990 decisions right."],
+["From first day at PES to joining a research lab took 23 months.","The team projects on this path were built by 2, 3 or 4 people.","The last stop holds four projects, all from the same three months."],
+["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","MicroCrate starts a throwaway Linux kernel just to run its 72 tests.","CommitCraft was stopped at 109 different moments, and its files survived every time.","The fraud pipeline lost its driver mid-run and still got all 1,990 decisions right."],
 ["Deciding whom to cut takes 0.075 ms. A blink lasts over a thousand times longer.","The busiest agent is not always the one to cut. Try team 3.","The method was checked in TLA+, a language Amazon engineers have used on AWS designs."],
 [`There are ${tools} tools here. In Flick mode, you can throw them around.`,"Kafka, the data system, is named after the writer Franz Kafka.","TLA+ was created by Leslie Lamport, who also created LaTeX."],
 ["Every project has its own link. Add #fraud to this site's address to jump straight to one.","You crossed six gaps in space to get here. The Home dot flies you back through all of them."]];

@@ -30,7 +30,7 @@ My personal website. Instead of scrolling down a page, you fly through seven sto
 <table>
   <tr>
     <td width="33%" valign="top"><h3>Made to be played with</h3>Kill a server in the fraud pipeline, hack an AI agent, or flick the skills around.</td>
-    <td width="33%" valign="top"><h3>A guide at the top</h3>A small character shares 21 facts across the site and can play with each page for you.</td>
+    <td width="33%" valign="top"><h3>A guide at the top</h3>A small character shares 22 facts across the site and can play with each page for you.</td>
     <td width="33%" valign="top"><h3>Works your way</h3>Scroll or use the arrow keys, on a phone or a laptop, in light or dark mode.</td>
   </tr>
 </table>
