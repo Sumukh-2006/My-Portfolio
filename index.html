@@ -207,7 +207,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .dci .sc{display:flex;align-items:baseline;gap:16px}.dci .sc b{font:800 clamp(3rem,9vh,4.6rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;min-width:1.9ch;font-variant-numeric:tabular-nums}
 .dci .mt{position:relative;height:14px;border-radius:9px;border:1.5px solid var(--fg);margin:10px 0 16px}.dci .mt i{display:block;height:100%;border-radius:6px;background:var(--fg);opacity:.45;transition:width .35s,opacity .3s}.dci.hit .mt i{opacity:1}.dci .mt u{position:absolute;left:65%;top:-7px;bottom:-7px;border-left:3px solid var(--fg)}
 .dci label{display:grid;grid-template-columns:10.5em 1fr 3em;gap:12px;align-items:center;font-size:.98rem;padding:3px 0}.dci em{font-style:normal;text-align:right}.dci input{width:100%;accent-color:var(--fg);touch-action:pan-y}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.slots button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:clamp(10px,2.4vh,20px) 4px;border-radius:14px;border:1.5px solid var(--fg);background:var(--bg);color:var(--fg);font-size:.92rem}.slots b{font:700 1.15rem 'Bricolage Grotesque',sans-serif}.slots .bk{background:var(--fg);color:var(--bg)}
+.crt .lb{display:flex;justify-content:space-between;gap:10px;font-size:1rem}.crt .lb b{font:700 1.25rem 'Bricolage Grotesque',sans-serif}.crt .bx{position:relative;display:flex;height:clamp(64px,13vh,110px);margin:12px 0;border:1.5px solid var(--fg);border-radius:16px;overflow:hidden}.crt .bx i{display:block;height:100%;background:var(--fg);transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .3s}.crt .bx i+i{background:repeating-linear-gradient(135deg,var(--fg) 0 3px,transparent 3px 9px)}.crt .bx u{position:absolute;top:0;bottom:0;left:66.667%;border-left:3px dashed var(--fg);mix-blend-mode:normal}.crt.dead .bx i{opacity:.25}.crt.miss .bx{outline:3px solid var(--fg);outline-offset:3px}
 /* enlarged gallery image */
 #zm{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 3vw 24px;background:var(--bg);color:var(--fg)}#zm[hidden]{display:none}
 #zm img{flex:0 1 auto;min-height:0;max-width:100%;object-fit:contain;border-radius:12px;border:1px solid var(--line)}#zm p{max-width:80ch;text-align:center}#zx{position:absolute;top:16px;right:20px}
@@ -251,7 +251,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
  svg.path{display:none}.ms{grid-template-columns:1fr;gap:0;font-size:.98rem}.ms div{padding:0 0 18px 22px;border-left:4px solid var(--hue);position:relative}.ms div::before{content:'';position:absolute;left:-10px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:3px solid var(--hue)}
  #deck{height:min(500px,60vh);min-height:400px}.pj{grid-template-columns:1fr;grid-template-rows:1fr 34%;width:80vw}.pj .tx{padding:20px 20px 0;gap:8px}.pj p{font-size:.95rem}.pj .im{margin:14px -30px -20px 20px}.term{font-size:11px;padding:12px}
  #names .nm{display:none}.res{gap:8px;grid-template-columns:1fr}.res .long{display:none}#gm{height:32vh}.res .ag{width:44px;height:44px;margin:-22px 0 0 -22px}.ag i{width:36px;height:36px;left:4px;top:4px;font-size:.8rem}.ag span{top:42px;font-size:.7rem;padding:0 2px}.res h2{font-size:1.65rem}.res .huge{font-size:2.7rem}.res p{font-size:.96rem!important;margin:8px 0!important}.res .huge+p{margin:2px 0!important}.res .btn,.res button{padding:8px 13px;font-size:.93rem}.res .cta{margin-top:8px!important}.res .ctl{gap:6px}.res .ctl button{padding:7px 11px;font-size:.88rem}#ns{font-size:.88rem;margin-top:2px}
- .sim{padding:12px 14px;border-radius:20px}.sim .out,.sl .duo .sim .out{min-height:4.2em;font-size:.95rem;line-height:1.4;margin:8px 0}.sim .cap{font-size:.8rem;margin-top:8px}.sim .btn2{padding:7px 11px;font-size:.88rem}.sl .duo .sim canvas{height:25vh}.duo{grid-template-columns:1fr;gap:18px}.sl .duo h2{font-size:2rem;max-width:none}.duo .cta{margin-top:12px}.sl .duo h2+.lead{margin-top:12px}.sl .duo .lead{font-size:.98rem;line-height:1.4}.dci label{grid-template-columns:9.2em 1fr 2.4em;gap:8px;font-size:.88rem;padding:1px 0}.dci .sc b{font-size:2.6rem}.race{gap:18px}.ln2{grid-template-columns:3em 1fr 6em;gap:8px;font-size:.88rem}.slots{gap:7px}.slots button{font-size:.8rem;padding:8px 2px}.slots b{font-size:1rem}#shc{--w:88vw}.arch{flex-direction:column;align-items:stretch;gap:22px;margin:14px 0}.arch .col{flex-direction:row;gap:10px}.arch .no{flex:1;padding:9px 8px;border-radius:12px}.arch .no span{display:none}.sim canvas{height:36vh}.sl{padding-bottom:84px}.sl h3{margin-bottom:.3em}.facts{grid-template-columns:1fr;gap:10px}.facts b{font-size:1rem;margin:0}.facts p{font-size:.92rem}.sl .lead{font-size:1rem}.gal{grid-template-columns:1fr;gap:12px}.gal .big1{height:38vh}.th{flex-direction:row}.th button{flex:1;height:64px}.demo{width:100%;height:auto}#shn .tb{display:none}#shn .ct{display:block}#shn .nx{right:12px}#shn .nx span{display:none}#shn{justify-content:flex-start;padding-left:14px}}
+ .sim{padding:12px 14px;border-radius:20px}.sim .out,.sl .duo .sim .out{min-height:4.2em;font-size:.95rem;line-height:1.4;margin:8px 0}.sim .cap{font-size:.8rem;margin-top:8px}.sim .btn2{padding:7px 11px;font-size:.88rem}.sl .duo .sim canvas{height:25vh}.duo{grid-template-columns:1fr;gap:18px}.sl .duo h2{font-size:2rem;max-width:none}.duo .cta{margin-top:12px}.sl .duo h2+.lead{margin-top:12px}.sl .duo .lead{font-size:.98rem;line-height:1.4}.dci label{grid-template-columns:9.2em 1fr 2.4em;gap:8px;font-size:.88rem;padding:1px 0}.dci .sc b{font-size:2.6rem}.race{gap:18px}.ln2{grid-template-columns:3em 1fr 6em;gap:8px;font-size:.88rem}#shc{--w:88vw}.arch{flex-direction:column;align-items:stretch;gap:22px;margin:14px 0}.arch .col{flex-direction:row;gap:10px}.arch .no{flex:1;padding:9px 8px;border-radius:12px}.arch .no span{display:none}.sim canvas{height:36vh}.sl{padding-bottom:84px}.sl h3{margin-bottom:.3em}.facts{grid-template-columns:1fr;gap:10px}.facts b{font-size:1rem;margin:0}.facts p{font-size:.92rem}.sl .lead{font-size:1rem}.gal{grid-template-columns:1fr;gap:12px}.gal .big1{height:38vh}.th{flex-direction:row}.th button{flex:1;height:64px}.demo{width:100%;height:auto}#shn .tb{display:none}#shn .ct{display:block}#shn .nx{right:12px}#shn .nx span{display:none}#shn{justify-content:flex-start;padding-left:14px}}
 @media(max-width:760px){.sl .duo .role{margin-top:12px}.sl .duo .role+.lead{margin-top:8px}.sl .role span{font-size:.94rem;margin-top:1px}#n2{height:22vh}}
 @media(max-width:760px) and (max-height:720px){.st{height:calc(100vh - 116px);gap:8px}.photo{width:23vh}.hero .chips{display:none}.ib{height:38px}.hero h1{font-size:2.6rem}.hero p{margin:6px 0}.cta .btn{padding:9px 13px;font-size:.93rem}
  #aboutSec{gap:18px}.ab .n{font-size:3.2rem}.intro{font-size:1rem}.ms{font-size:.9rem}.ms div{padding-bottom:12px}
@@ -298,7 +298,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
   <div class="on"><b>Aug 2024</b>Joined PES University. Earned the CNR Rao and MRD scholarships.</div>
   <div><b>Mar–Apr 2026</b>Built the backend for GigKavach, insurance for gig workers, in a team of 4.</div>
   <div><b>Jul 2026</b>Became a Research Associate at the CCBD-CDSAML Lab.</div>
-  <div><b>Oct–Nov 2026</b>Built InternTrack (team of 2), CareConsole (team of 4) and a fraud pipeline (team of 3).</div>
+  <div><b>Oct–Dec 2026</b>Built InternTrack (team of 2), a fraud pipeline (team of 3) and MicroCrate.</div>
  </div>
 </section>
 
@@ -512,19 +512,21 @@ $('#gh').onclick=()=>{if(won){ns.textContent='This team is already safe. Try the
 $('#gr').onclick=()=>load(lv);nx.onclick=()=>load((lv+1)%TEAM.length);addEventListener('resize',wire2);setInterval(tick,420);load(0)})();
 
 /* 6. project deck */
-const GH='https://github.com/Sumukh-2006/',TERM=`<div class="term">Choice: 7
-Appointment ID: 1
-New time (HH:MM): 09:15
-<u>Error: Doctor unavailable or
-slot already booked</u>
+const GH='https://github.com/Sumukh-2006/',TERM=`<div class="term">$ microcrate ps
+ID     STATE          PEAK
+<u>mem    memory-limit   40.0M</u>
+beta   running         1.0M
+alpha  running         1.0M
 
-New time (HH:MM): 09:30
-<s>Appointment rescheduled</s></div>`;
+$ dmesg
+hard limit: id=mem
+<s>rss=41992192
+limit=41943040, killed</s></div>`;
 const PR=[
 {id:'fraud',n:'Fraud Monitor',when:'Nov 2026, team of 3',p:'Catches suspicious payments as they stream in. We killed its servers mid-run and every decision still matched.',cta:'Break it yourself',repo:GH+'Distributed-Fraud-Monitoring-System',im:'<img src="assets/fraud.webp" alt="Fraud dashboard with decision and rule charts" draggable="false">'},
 {id:'interntrack',n:'InternTrack',when:'Oct 2026, team of 2',p:'Runs a campus placement season. The database itself stops double-booked interviews and offer races.',cta:'Look inside',live:'https://dbms-mini-project-sand.vercel.app',repo:GH+'InternTrack',im:'<img src="assets/interntrack.webp" alt="Application board with stages from applied to accepted" draggable="false">'},
-{id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'},
-{id:'careconsole',n:'CareConsole',when:'Sep to Nov 2026, led a team of 4',p:'A hospital front desk in the terminal. It books 15-minute slots and refuses to double-book.',cta:'Look inside',repo:GH+'CareConsole',im:TERM}];
+{id:'microcrate',n:'MicroCrate',when:'Dec 2026',p:'A tiny Docker, built from raw Linux system calls. Its own kernel module stops programs that use too much memory.',cta:'Look inside',repo:GH+'MicroCrate',im:TERM},
+{id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'}];
 const deck=$('#deck'),names=$('#names');let pos=0,pt=0,dn=0,dx0=0,p0=0,moved=0;
 PR.forEach((p,i)=>{const e=document.createElement('article');e.className='pj';
  e.innerHTML=`<div class="tx"><h3>${p.n}</h3><div class="by">${p.when}</div><p>${p.p}</p><div class="go"><button class="btn p" data-sheet="${p.id}">${p.cta}</button>${p.live?`<a class="btn" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}<a class="btn" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.n} code on GitHub">Code</a></div></div><div class="im">${p.im}</div>`;deck.append(e);p.el=e;
@@ -555,11 +557,11 @@ interntrack:{h:'Two students, one seat. Only one can win.',lead:'A campus placem
  arch:[[['Student',''],['Recruiter',''],['Placement cell','']],[['Next.js','30 API routes, JWT login, role checks']],[['PostgreSQL + pgvector','17 tables, locks and triggers'],['MongoDB','Resumes, feedback, reviews']]],
  facts:[['Result','40 automated tests: 27 on the database and 13 over HTTP'],['My work','Row-locked offer procedures, the interview overlap trigger, and ranking that blends skill match (60%) with vector similarity (40%)'],['Team','Phant0m: test suite and validation']],
  proof:[['interntrack','A student\u2019s applications, tracked by stage. All data shown is sample data.'],['interntrack-2','The placement cell\u2019s overview of students, companies and offers.'],['interntrack-3','Placement analytics by department, built on PostgreSQL views and MongoDB aggregations.']]},
-careconsole:{h:'A front desk that refuses to double-book.',lead:'A hospital front desk that runs in the terminal: patient records, doctor schedules and 15-minute appointments.',
- how:'A layered C++17 application. The console collects input, the service layer enforces rules and permissions, and SQLite commits each booking completely or not at all.',
- arch:[[['Console','Menus and typed input']],[['Services','Rules, roles and permissions']],[['SQLite','All-or-nothing saves']]],
- facts:[['Quality checks','GoogleTest, cppcheck and Valgrind, run in GitHub Actions'],['My work','Led the team over 2 sprints and built the login and security backend: roles, 3-attempt lockout and parameterized SQL'],['Team','Shashank D, Supreeth K and Shashank Keshava Murthy']],
- proof:[['careconsole-run','A recorded session of the application, using fictional patients.',1],['careconsole-seq','Our sequence diagram for booking an appointment.'],['careconsole-arch','Our component diagram of the three layers.']]},
+microcrate:{h:'What does Docker actually do?',lead:'A small container runtime for Linux, written in C. It gives each program its own private view of the system, and stops any that use too much memory.',
+ how:'A supervisor starts each program in its own namespaces. The kernel then enforces its memory limit and blocks risky system calls.',
+ arch:[[['Command line','start, run, exec, stop']],[['Supervisor','One event loop']],[['Containers','Private files and network']],[['Memory limits','Kernel module or cgroups'],['System call filter','Blocks 39 risky calls'],['Log buffer','']]],
+ facts:[['Result','72 automated tests, run inside a real Ubuntu kernel on every push'],['My work','Built the supervisor, kernel module, system call filter, exec and the test suite'],['Measured','CPU shares within 1.4 points of what Linux\u2019s own weights predict']],
+ proof:[['microcrate-run','Two processes pass the limit together, so the kernel module stops their container. Real output, with some columns left out.',1],['microcrate-limits','Measured in a virtual machine: CPU shares follow Linux\u2019s own weights, and checking memory late lets a program slip past.'],['microcrate-tests','Part of a real test run, inside an Ubuntu kernel started just for the tests.',1]]},
 gigkavach:{h:'Bad weather shouldn\u2019t cost a day\u2019s pay.',lead:'Income protection for delivery workers. It detects disruption in each pincode and starts a payout with no claim form.',
  how:'Weather, air quality and news signals feed an engine that scores each pincode every 300 seconds. If a live feed fails, it falls back to backup data. Models then set the payout and check for fraud.',
  arch:[[['Weather and air','Live data feeds'],['News alerts','Read by an NLP model']],[['Score engine','Rates each pincode']],[['ML models','Set payout, spot fraud']],[['WhatsApp','Tells the worker'],['UPI','Pays the worker']]],
@@ -578,7 +580,7 @@ const FEED=[['Rain and floods',30],['Air quality',20],['Heat',20],['Strikes and 
 const DEMO={fraud:[SIM,()=>pipeline()],
 interntrack:[card(`<div class="race">${['Asha','Ravi'].map(n=>`<div class="ln2"><b>${n}</b><div class="tk"><i></i></div><span></span></div>`).join('')}<div class="seat"><b>Last seat</b><span id="st"></span></div></div>`,[['rg','Both click accept'],['rl','Row lock on'],['rr','Start over']],'A simplified animation of the accept-offer procedure, with made-up students.'),race],
 gigkavach:[card(`<div class="dci"><div class="sc"><b id="dn"></b><span id="dt"></span></div><div class="mt"><i id="db"></i><u></u></div>${FEED.map(([n,w],i)=>`<label><span>${n}</span><input type="range" min="0" max="100" value="0" data-w="${w}"><em>${w}%</em></label>`).join('')}</div>`,[['d1','Heavy rain only'],['d2','Storm and strike'],['d3','Declare a disaster']],'Uses the weights and the 65-point line from the project code. Percentages show how much each signal counts.'),score],
-careconsole:[card(`<div class="slots" role="group" aria-label="Appointment slots with Dr Mira Rao"></div>`,[['c2','Two clerks, one slot'],['cx','Cancel my last booking'],['cr','Start over']],'A small copy of the booking rule. The doctor and bookings are made up.'),slots],
+microcrate:[card(`<div class="crt"><div class="lb"><span>In use: <b id="mu"></b></span><span>Guard sees: <b id="mg"></b></span></div><div class="bx"><i></i><i></i><u></u></div><div class="lb"><span>Program</span><span>Its child</span><span>Limit 64 MiB</span></div></div>`,[['m1','Program +8'],['m2','Child +8'],['mk','Count children: on'],['mr','Start over']],'A simplified model of a real bug I found and fixed. Turn counting off to see it.'),crates],
 containment:[card('<canvas id="n2" role="img" aria-label="Network of 32 AI agents in four groups. Hacking one spreads trouble along the links."></canvas>',[['h2','Hack a random agent'],['k2','Containment on']],'A simplified model. Turn containment off to see the difference.'),()=>{$('#so').textContent='Click any agent to hack it.';$('#k2').setAttribute('aria-pressed',true);agentNet($('#n2'),$('#so'),$('#h2'),$('#k2'),()=>sheet.open&&slide===0)}]};
 function race(){const L=[...shc.querySelectorAll('.ln2')],go=$('#rg'),lk=$('#rl'),st=$('#st'),out=$('#so');let lock=true,T=[];
  const at=(ms,f)=>T.push(setTimeout(f,RM?0:ms)),mv=(l,x,t)=>{l.querySelector('i').style.left=x+'%';if(t!==undefined)l.querySelector('span').textContent=t};
@@ -596,14 +598,12 @@ function score(){const I=[...shc.querySelectorAll('.dci input')],n=$('#dn'),out=
   out.textContent=ndma?'A declared disaster skips the maths and sets the score to 95. Payout checks start.':v>=65?'Past 65. Payout checks start by themselves, with no claim form.':v?`${65-v} more points before payout checks start.`:'Move the sliders. At 65 points, payout checks start.'};
  const set=(a,d=false)=>{ndma=d;I.forEach((e,i)=>e.value=a[i]);draw()};
  I.forEach(e=>e.oninput=()=>{ndma=false;draw()});$('#d1').onclick=()=>set([100,0,0,0,0]);$('#d2').onclick=()=>set([100,40,0,100,100]);$('#d3').onclick=()=>set([100,0,0,0,0],true);set([0,0,0,0,0])}
-function slots(){const g=shc.querySelector('.slots'),out=$('#so'),cx=$('#cx'),c2=$('#c2'),N=['09:00','09:15','09:30','09:45','10:00','10:15','10:30','10:45'];let bk,mine;
- const no='Error: Doctor unavailable or slot already booked',B=N.map((t,i)=>{const b=document.createElement('button');b.onclick=()=>book(i);g.append(b);return b});
- const draw=()=>{B.forEach((b,i)=>{b.innerHTML=`<b>${N[i]}</b>${mine.includes(i)?'Yours':bk[i]?'Booked':'Free'}`;b.classList.toggle('bk',!!bk[i])});cx.disabled=!mine.length;c2.disabled=bk.every(Boolean)};
- const shake=i=>{if(!RM)B[i].animate([0,-7,7,-5,5,0].map(x=>({transform:`translateX(${x}px)`})),{duration:380})};
- function book(i){if(bk[i]){out.textContent=no;shake(i);return}bk[i]=1;mine.push(i);out.textContent=`Appointment booked at ${N[i]}. Now try to book it again.`;draw()}
- c2.onclick=()=>{const i=bk.findIndex(k=>!k);bk[i]=1;mine.push(i);draw();shake(i);out.textContent=`Both clerks asked for ${N[i]}. The first got it. The second saw "${no}".`};
- cx.onclick=()=>{const i=mine.pop();bk[i]=0;out.textContent=`Booking at ${N[i]} canceled. The slot is free again.`;draw()};
- const init=()=>{bk=[0,1,0,0,1,1,0,0];mine=[];out.textContent='Pick a free slot, then try a booked one.';draw()};$('#cr').onclick=init;init()}
+function crates(){const L=64,B=shc.querySelector('.crt'),I=B.querySelectorAll('.bx i'),out=$('#so'),a=$('#m1'),b=$('#m2'),k=$('#mk');let u,all=true,dead;
+ const draw=()=>{const t=u[0]+u[1],g=all?t:u[0];I.forEach((e,i)=>e.style.width=u[i]/96*100+'%');$('#mu').textContent=t+' MiB';$('#mg').textContent=g+' MiB';dead=g>L;B.classList.toggle('dead',dead);B.classList.toggle('miss',!dead&&t>L);a.disabled=b.disabled=dead||t>=96;
+  out.textContent=dead?`${g} MiB is over the limit, so the guard stops the whole container.`:t>L?`The container uses ${t} MiB, but the guard only sees ${g}. It never steps in. This was the bug.`:t>16?`${L-t} MiB left before the limit.`:'Give the program and its child more memory, and see when the guard steps in.'};
+ const init=()=>{u=[8,8];draw()};
+ a.onclick=()=>{u[0]+=8;draw()};b.onclick=()=>{u[1]+=8;draw()};
+ k.setAttribute('aria-pressed',true);k.onclick=()=>{all=!all;k.textContent='Count children: '+(all?'on':'off');k.setAttribute('aria-pressed',all);init()};$('#mr').onclick=init;init()}
 function openSheet(id){const q=INFO[id],p=PR.find(k=>k.id===id);if(!q)return;if(p)pick(PR.indexOf(p));if(stopSim){stopSim();stopSim=null}
  const n=ORDER.findIndex(o=>o[0]===id),nx=ORDER[(n+1)%ORDER.length];cur=n;
  const links=p?(p.live?`<a class="btn p" href="${p.live}" target="_blank" rel="noopener">Open the live demo</a>`:'')+`<a class="btn${p.live?'':' p'}" href="${p.repo}" target="_blank" rel="noopener">View the code</a>`:`<a class="btn p" href="${GH}Structural-Containment-in-LLM-Multi-Agent-Systems" target="_blank" rel="noopener">GitHub</a>`;
@@ -742,7 +742,7 @@ const FACTS=[
 ["This whole site is one hand-built HTML file. No framework and no build step.","The stars you fly through are drawn live. They are not a video.","Sumukh's name gets thinner when a cursor comes close, letter by letter."],
 ["There are exactly 550 dots here. The plus sign is still growing.","At 20 minutes a problem, 550 problems is 183 hours. That's over a week without sleep.","300 GitHub contributions a year is about one every 29 hours."],
 ["From first day at PES to joining a research lab took 23 months.","Every project on this path was a team effort, in teams of 2, 3 or 4.","The last stop holds three projects, all finished within two months."],
-["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","CareConsole locks an account after 3 wrong passwords.","The fraud pipeline lost its driver mid-run and still got all 1,990 decisions right."],
+["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","MicroCrate starts a throwaway Linux kernel just to run its 72 tests.","The fraud pipeline lost its driver mid-run and still got all 1,990 decisions right."],
 ["Deciding whom to cut takes 0.075 ms. A blink lasts over a thousand times longer.","The busiest agent is not always the one to cut. Try team 3.","The method was checked in TLA+, a language Amazon engineers have used on AWS designs."],
 [`There are ${tools} tools here. In Flick mode, you can throw them around.`,"Kafka, the data system, is named after the writer Franz Kafka.","TLA+ was created by Leslie Lamport, who also created LaTeX."],
 ["Every project has its own link. Add #fraud to this site's address to jump straight to one.","You crossed six gaps in space to get here. The Home dot flies you back through all of them."]];
