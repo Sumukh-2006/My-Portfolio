@@ -299,7 +299,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
   <div class="on"><b>Aug 2024</b>Joined PES University. Earned the CNR Rao and MRD scholarships.</div>
   <div><b>Mar–Apr 2026</b>Built the backend for GigKavach, insurance for gig workers, in a team of 4.</div>
   <div><b>Jul 2026</b>Became a Research Associate at the CCBD-CDSAML Lab.</div>
-  <div><b>Oct–Dec 2026</b>Built InternTrack (team of 2), a fraud pipeline (team of 3), MicroCrate and CommitCraft.</div>
+  <div><b>Oct–Dec 2026</b>Built InternTrack (team of 2), MicroCrate, CommitCraft and a fraud pipeline that began in a team of 3 and now runs live.</div>
  </div>
 </section>
 
@@ -532,7 +532,7 @@ $ git log --graph --oneline -3
 * | b09983e Friendlier goodbye
 |/</div>`;
 const PR=[
-{id:'fraud',n:'Fraud Monitor',when:'Nov 2026, team of 3',p:'Catches suspicious payments as they stream in. We killed its servers mid-run and every decision still matched.',cta:'Break it yourself',repo:GH+'Distributed-Fraud-Monitoring-System',im:'<img src="assets/fraud.webp" alt="Fraud dashboard with decision and rule charts" draggable="false">'},
+{id:'fraud',n:'Fraud Monitor',when:'Nov to Dec 2026, started in a team of 3',p:'Scores payments as they stream in, with rules, a trained model and an account graph. We broke it seven ways and no result changed.',cta:'Break it yourself',live:'https://distributed-fraud-monitoring-system.streamlit.app/',repo:GH+'Distributed-Fraud-Monitoring-System',im:'<img src="assets/fraud.webp" alt="Live fraud page: a chart of payments with the suspicious ones marked" draggable="false">'},
 {id:'interntrack',n:'InternTrack',when:'Oct 2026, team of 2',p:'Runs a campus placement season. The database itself stops double-booked interviews and offer races.',cta:'Look inside',live:'https://dbms-mini-project-sand.vercel.app',repo:GH+'InternTrack',im:'<img src="assets/interntrack.webp" alt="Application board with stages from applied to accepted" draggable="false">'},
 {id:'microcrate',n:'MicroCrate',when:'Dec 2026',p:'A tiny Docker, built from raw Linux system calls. Its own kernel module stops programs that use too much memory.',cta:'Look inside',repo:GH+'MicroCrate',im:TERM},
 {id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'},
@@ -557,11 +557,11 @@ pick(0);lay();
 const sheet=$('#sheet'),shc=$('#shc'),shn=$('#shn');let stopSim=null,slide=0,sx=0,cur=null;
 const TAB=['Intro','Video','Architecture','Gallery'];
 const INFO={
-fraud:{h:'Kill a server. The numbers still match.',lead:'A distributed pipeline that checks payments for fraud across several machines, and keeps its results correct when one of them fails.',
- how:'Kafka holds the payments and two Spark workers apply the fraud rules. Results are written to Iceberg tables on HDFS. Progress is checkpointed, so a restarted job resumes exactly where it stopped.',
- arch:[[['Kafka','Payment stream']],[['Spark worker 1','Applies the rules'],['Spark worker 2','Applies the rules']],[['Iceberg on HDFS','Stores every result']],[['Verifier','Checks every decision'],['Dashboard','Shows alerts']]],
- facts:[['Result','1,990 decisions and 129 alerts, with 0 mismatches after worker and driver failures'],['My work','HDFS and Iceberg storage, Spark executors, verifier, Spark SQL endpoint and dashboard'],['Team','Shashank Keshava Murthy and V Saatwik: streaming engine, Kafka ingestion and experiments']],
- proof:[['fraud-executors','Spark UI after we killed executor 0: it is marked Dead, and executor 2 has replaced it. Addresses are masked.'],['fraud-log','Driver log after the driver was killed and restarted: all 1,990 decisions and 129 alerts are in Iceberg.',1],['fraud','The monitoring dashboard, in demo mode on the project\u2019s test dataset.']]},
+fraud:{h:'Kill a server. The numbers still match.',lead:'A live, distributed system that decides within seconds whether to approve, review or block each payment, and says why. Its results stay correct when parts of it fail.',
+ how:'Kafka holds the payments and Spark scores them every 10 seconds. Fixed rules, a model of each account\u2019s habits and a graph of who paid whom are combined into one score. After a crash, it resumes exactly where it stopped.',
+ arch:[[['Kafka','Payment stream']],[['Rules','Large payments and bursts'],['Behaviour model','Unusual for this account'],['Account graph','Groups moving money']],[['Combined score','Decision and reasons']],[['Iceberg on HDFS','Stores every result']],[['Website','Shows it live'],['Verifier','Checks the answers']]],
+ facts:[['Result','Flags 86% of fraud in synthetic payments, 26% with rules alone. 0 of 5,000 results changed in each of 7 failure tests'],['Speed','500 payments a second on one 4-core machine. Ran for 24 hours on Azure with no restarts'],['My work','Version 2, after building storage, Spark executors, verifier and dashboard for version 1 with Shashank Keshava Murthy and V Saatwik']],
+ proof:[['fraud','Live payments on Azure. Each dot is a payment, and the marked ones were sent for review. The payments are synthetic.'],['fraud-ring','A mule ring launched on the live site. The first payment passes, then the system starts to review and block.'],['fraud-rings','The same ring as a graph: one account pays seven others, and each passes the money on.'],['fraud-why','Why one payment was blocked: the reasons, and the score from each detector.'],['fraud-results','Results on two days the models never saw, including the fraud type where the combination does worse.']]},
 interntrack:{h:'Two students, one seat. Only one can win.',lead:'A campus placement platform for students, recruiters and the placement cell, with its critical rules enforced inside the database.',
  how:'Three portals share one API. Row locks, stored procedures and triggers in PostgreSQL settle offer races and interview clashes, so no screen or API can bypass them.',
  arch:[[['Student',''],['Recruiter',''],['Placement cell','']],[['Next.js','30 API routes, JWT login, role checks']],[['PostgreSQL + pgvector','17 tables, locks and triggers'],['MongoDB','Resumes, feedback, reviews']]],
@@ -588,7 +588,7 @@ containment:{h:'One hacked agent shouldn\u2019t take down the rest.',role:1,lead
  facts:[['Result','93.18% mean containment over 2,000 simulated runs with 32 agents'],['Cost','3.64 revocations per incident, decided in 0.075 ms'],['Verified','Model checked in TLA+ on 4 network shapes, with 0 violations']],
  proof:[['containment-ratio','Containment by policy. Ours is Runtime FVS at 93.18%. Only perfect detection, an ideal reference point, scores higher.'],['containment-footprint','Agents still infected under each policy. Lower is better.'],['containment-graph','One run, step by step: the trust graph, its loops, then before and after containment.']]}};
 const ORDER=[...PR.map(p=>[p.id,p.n]),['containment','Agent containment']];
-const SIM=`<div class="sim"><canvas id="sim" role="img" aria-label="Payments flowing from Kafka through two Spark workers into Iceberg storage, then to a verifier"></canvas><p class="out" id="so" role="status"></p><div class="ctl"><button class="btn2" id="kw">Kill a worker</button><button class="btn2" id="kd">Kill the driver</button><button class="btn2" id="kl">Send 7 payments late</button><button class="btn2" id="kr">Start over</button></div><p class="cap">A sped-up animation of our experiments from 12 November 2026. Each dot is about 10 payments.</p></div>`;
+const SIM=`<div class="sim"><canvas id="sim" role="img" aria-label="Payments flowing from Kafka through two Spark workers into Iceberg storage, then to a verifier"></canvas><p class="out" id="so" role="status"></p><div class="ctl"><button class="btn2" id="kw">Kill a worker</button><button class="btn2" id="kd">Kill the driver</button><button class="btn2" id="kl">Send some twice</button><button class="btn2" id="kr">Start over</button></div><p class="cap">A sped-up animation of our failure tests from December 2026. Each dot is about 25 payments.</p></div>`;
 /* a small thing to try on every intro slide: [markup, start] */
 const card=(body,ctl,cap)=>`<div class="sim">${body}<p class="out" id="so" role="status"></p><div class="ctl">${ctl.map(([i,t])=>`<button class="btn2" id="${i}">${t}</button>`).join('')}</div><p class="cap">${cap}</p></div>`;
 const FEED=[['Rain and floods',30],['Air quality',20],['Heat',20],['Strikes and unrest',20],['Delivery app outages',10]];
@@ -684,31 +684,31 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');i
 /* breakable pipeline */
 function pipeline(){const c=$('#sim'),x=c.getContext('2d'),out=$('#so'),kw=$('#kw'),kd=$('#kd'),kl=$('#kl');let run=true,ps,left,done,w,drv,late,over,acc,lt=performance.now(),red;
  const say=t=>out.textContent=t,num=n=>n.toLocaleString('en-IN');
- function init(){ps=[];red=[];left=1990;done=0;w=[{up:true,back:0},{up:true,back:0}];drv=true;late=0;over=false;acc=0;kd.textContent='Kill the driver';say('Payments are flowing. Go on, kill something.');btns()}
+ function init(){ps=[];red=[];left=5000;done=0;w=[{up:true,back:0},{up:true,back:0}];drv=true;late=0;over=false;acc=0;kd.textContent='Kill the driver';say('Payments are flowing. Go on, kill something.');btns()}
  function btns(){kw.disabled=over||!drv||w.some(k=>!k.up);kd.disabled=over;kl.disabled=over||late>0||left<20}
  const requeue=f=>{ps=ps.filter(p=>{if(f(p)){left+=p.n;return false}return true})};
  kw.onclick=()=>{const i=w[0].up?0:1;w[i].up=false;w[i].back=3.2;requeue(p=>p.w===i&&p.s<2);say(`Worker ${i+1} is down. Its unfinished payments go back in the queue and the other worker takes over.`);btns()};
- kd.onclick=()=>{if(drv){drv=false;requeue(p=>p.s<2);kd.textContent='Restart the driver';say('The driver is down, so everything stops. Kafka keeps the payments safe. Restarting is a manual step: it took us about 2 min 48 s.')}else{drv=true;kd.textContent='Kill the driver';say('Restarted. It picks up from the last checkpoint and replays the unfinished batch without double-counting.')}btns()};
- kl.onclick=()=>{late=7;left-=7;for(let i=0;i<7;i++)red.push({t:-i*.16});say('7 payments arrived over a minute late. The pipeline leaves them out, as designed.');btns()};
+ kd.onclick=()=>{if(drv){drv=false;requeue(p=>p.s<2);kd.textContent='Restart the driver';say('The driver is down, so everything stops. Kafka keeps the payments safe. In our test, scoring paused for 58 seconds.')}else{drv=true;kd.textContent='Kill the driver';say('Restarted. It picks up from the last checkpoint and replays the unfinished batch without double-counting.')}btns()};
+ kl.onclick=()=>{late=7;for(let i=0;i<7;i++)red.push({t:-i*.16});say('Some payments were sent twice. Their ids are already known, so the repeats are dropped.');btns()};
  $('#kr').onclick=init;init();
  function f(t){if(!run)return;requestAnimationFrame(f);if(slide!==0){lt=t;return}const dt=Math.min(.05,(t-lt)/1000);lt=t;const d=Math.min(2,devicePixelRatio||1),W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const fg=css('--fg'),bg=css('--bg');
   const sm=W<560,K=[W*.1,H*.55],S=[[W*.42,H*.36],[W*.42,H*.76]],I=[W*.7,H*.55],V=[W*.92,H*.55],R=sm?20:32,up=w.filter(k=>k.up).length;
-  w.forEach((k,i)=>{if(!k.up){if(drv)k.back-=dt;if(k.back<=0){k.up=true;say(`Spark replaced worker ${i+1} by itself. No payments were lost.`);btns()}}});
-  if(drv&&up&&left>0){acc+=dt*up*4.6;while(acc>=1&&left>0){acc--;const n=Math.min(10,left);left-=n;const a=w.map((k,i)=>k.up?i:-1).filter(i=>i>=0);ps.push({n,w:a[Math.floor(Math.random()*a.length)],s:0,t:0,j:(Math.random()-.5)*16});if(left<20)btns()}}
+  w.forEach((k,i)=>{if(!k.up){if(drv)k.back-=dt;if(k.back<=0){k.up=true;say(`Worker ${i+1} is back. No payments were lost.`);btns()}}});
+  if(drv&&up&&left>0){acc+=dt*up*4.6;while(acc>=1&&left>0){acc--;const n=Math.min(25,left);left-=n;const a=w.map((k,i)=>k.up?i:-1).filter(i=>i>=0);ps.push({n,w:a[Math.floor(Math.random()*a.length)],s:0,t:0,j:(Math.random()-.5)*16});if(left<20)btns()}}
   for(const p of ps){if(drv||p.s===2)p.t+=dt*1.25;if(p.t>=1){p.s++;p.t=0;if(p.s===2)done+=p.n}}ps=ps.filter(p=>p.s<3);
-  if(!over&&left===0&&!ps.length){over=true;say(late?`Finished: ${num(done)} decisions saved. The verifier flags 7 missing, exactly the 7 late ones.`:`Finished: ${num(done)} of 1,990 decisions match the answer key. 0 mismatches.`);btns()}
+  if(!over&&left===0&&!ps.length){over=true;say(`Finished: ${num(done)} of 5,000 results match the undisturbed run.${late?' The repeats changed nothing.':''}`);btns()}
   const ln=(a,b,al)=>{x.globalAlpha=al;x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
   S.forEach((q,i)=>{const a=w[i].up&&drv?.45:.12;ln(K,q,a);ln(q,I,a)});ln(I,V,.45);x.setLineDash([3,5]);S.forEach(q=>ln([W*.42,H*.1],q,drv?.4:.1));x.setLineDash([]);x.globalAlpha=1;
   for(const p of ps){const A=p.s===0?K:p.s===1?S[p.w]:I,B=p.s===0?S[p.w]:p.s===1?I:V,e=p.t;x.fillStyle=p.s===0?'#8c8c8c':fg;x.beginPath();x.arc(A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e+p.j*Math.sin(e*Math.PI),sm?3.2:4.4,0,6.2832);x.fill()}
   red.forEach(r=>{r.t+=dt*.7;if(r.t>0&&r.t<1){x.globalAlpha=1-r.t;x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.arc(K[0]+W*.14*r.t,K[1]+H*.42*r.t*r.t,5,0,6.2832);x.stroke()}});x.globalAlpha=1;
   const node=(q,l,sub,col,ok=true,r=R)=>{x.fillStyle=ok?col:bg;x.strokeStyle=ok?col:fg;x.lineWidth=2.5;x.beginPath();x.arc(q[0],q[1],r,0,6.2832);x.fill();x.stroke();if(!ok){x.beginPath();x.moveTo(q[0]-r*.35,q[1]-r*.35);x.lineTo(q[0]+r*.35,q[1]+r*.35);x.moveTo(q[0]+r*.35,q[1]-r*.35);x.lineTo(q[0]-r*.35,q[1]+r*.35);x.stroke()}x.textAlign='center';x.fillStyle=fg;x.font=`600 ${sm?12:15}px "Instrument Sans",sans-serif`;x.fillText(l,q[0],q[1]+r+(sm?15:20));if(sub){x.fillStyle=fg;x.font=`400 ${sm?11:13.5}px "Instrument Sans",sans-serif`;x.fillText(sub,q[0],q[1]+r+(sm?29:38))}};
   node([W*.42,H*.1],'','','#8c8c8c',drv,sm?10:14);x.textAlign='left';x.fillStyle=fg;x.font=`600 ${sm?12:15}px "Instrument Sans",sans-serif`;x.fillText(drv?'Driver':'Driver down',W*.42+(sm?16:24),H*.1+5);
-  node(K,'Kafka',num(left)+' waiting','#8c8c8c');S.forEach((q,i)=>node(q,w[i].up?`Worker ${i+1}`:'Down','','#8c8c8c',w[i].up,R*.8));node(I,'Iceberg',num(done)+' saved',fg);node(V,'Verifier',over?(late?'7 missing':'0 mismatches'):'checking',fg)}
+  node(K,'Kafka',num(left)+(sm?' left':' waiting'),'#8c8c8c');S.forEach((q,i)=>node(q,w[i].up?`Worker ${i+1}`:'Down','','#8c8c8c',w[i].up,R*.8));node(I,'Iceberg',num(done)+' saved',fg);node(V,'Verifier',over?'0 different':'checking',fg)}
  requestAnimationFrame(f);return()=>run=false}
 if(ORDER.some(o=>o[0]===location.hash.slice(1))){const id=location.hash.slice(1);history.scrollRestoration='manual';cam=target=3;addEventListener('load',()=>{scrollTo(0,3*innerHeight);cam=target=3;openSheet(id)},{once:true})}
 
 /* 3. object click momentum */
-const ar=$('#arena'),SK='Python,JavaScript,C++,C,SQL,React,Next.js,Node.js,FastAPI,PostgreSQL,MongoDB,pgvector,Redis,Neo4j,Kafka,PySpark,Iceberg,HDFS,Docker,XGBoost,scikit-learn,TLA+,Git,GitHub Actions,Claude Code'.split(',');
+const ar=$('#arena'),SK='Python,JavaScript,C++,C,SQL,React,Next.js,Node.js,FastAPI,PostgreSQL,MongoDB,pgvector,Redis,Neo4j,Kafka,PySpark,GraphFrames,Iceberg,HDFS,Docker,Azure,XGBoost,scikit-learn,TLA+,Git,GitHub Actions,Claude Code'.split(',');
 const B=SK.map(t=>{const e=document.createElement('div');e.className='sk';e.textContent=t;ar.append(e);return{e,x:0,y:0,vx:0,vy:0,r:0,a:0,va:0,init:0}});
 function impulse(b,px_,py_,f){const dx=b.x-px_,dy=b.y-py_,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*f;b.vy+=dy/d*f;b.va+=(Math.random()-.5)*14}
 B.forEach(b=>b.e.addEventListener('pointerdown',e=>{e.stopPropagation();const r=ar.getBoundingClientRect();impulse(b,e.clientX-r.left,e.clientY-r.top,22+Math.random()*8)}));
@@ -725,7 +725,7 @@ phys();
 
 
 /* toolbox list mode */
-(()=>{const D=[['Web & Backend',4,'React,Next.js,Node.js,FastAPI,REST APIs,JWT auth,PostgreSQL,MongoDB,pgvector,Neo4j,Redis'],['Languages',2,'Python,JavaScript,C++,C,SQL,HTML/CSS'],['Data & ML',2,'Kafka,PySpark,Iceberg,HDFS,scikit-learn,XGBoost'],['Research',2,'NetworkX,NumPy,Pandas,SciPy,TLA+,Graph theory'],['Engineering',2,'DSA,OOP,Debugging,GitHub Actions,Git,Docker,Claude Code']],
+(()=>{const D=[['Web & Backend',4,'React,Next.js,Node.js,FastAPI,REST APIs,JWT auth,PostgreSQL,MongoDB,pgvector,Neo4j,Redis'],['Languages',2,'Python,JavaScript,C++,C,SQL,HTML/CSS'],['Data & ML',2,'Kafka,PySpark,Spark MLlib,GraphFrames,Iceberg,HDFS,scikit-learn,XGBoost'],['Research',2,'NetworkX,NumPy,Pandas,SciPy,TLA+,Graph theory'],['Engineering',2,'DSA,OOP,Debugging,GitHub Actions,Git,Docker,Azure,Claude Code']],
  L=$('#list'),seg=$('#seg'),t=$('#skt');
  L.innerHTML=D.map(([n,w,k],i)=>{const a=k.split(',');return`<div class="dm" style="grid-column:span ${w};--i:${i}"><span class="no">0${i+1}</span><h3>${n.replace('&','&amp;')}</h3><div class="ct">${a.length} tools</div><div class="tl">${a.map((x,j)=>`<span class="tg" style="--j:${j}">${x}</span>`).join('')}</div></div>`}).join('');
  L.addEventListener('pointermove',e=>{const c=e.target.closest('.dm');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
@@ -769,7 +769,7 @@ const FACTS=[
 ["This whole site is one hand-built HTML file. No framework and no build step.","The stars you fly through are drawn live. They are not a video.","Sumukh's name gets thinner when a cursor comes close, letter by letter."],
 ["There are exactly 550 dots here. The plus sign is still growing.","At 20 minutes a problem, 550 problems is 183 hours. That's over a week without sleep.","350 GitHub contributions a year is about one every 25 hours."],
 ["From first day at PES to joining a research lab took 23 months.","The team projects on this path were built by 2, 3 or 4 people.","The last stop holds four projects, all from the same three months."],
-["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","MicroCrate starts a throwaway Linux kernel just to run its 72 tests.","CommitCraft was stopped at 109 different moments, and its files survived every time.","The fraud pipeline lost its driver mid-run and still got all 1,990 decisions right."],
+["InternTrack turns text into lists of 384 numbers, so it can match people to jobs by meaning.","GigKavach works out a fresh score for every pincode each 300 seconds.","MicroCrate starts a throwaway Linux kernel just to run its 72 tests.","CommitCraft was stopped at 109 different moments, and its files survived every time.","The fraud pipeline lost its driver mid-run, and all 5,000 results still came out the same."],
 ["Deciding whom to cut takes 0.075 ms. A blink lasts over a thousand times longer.","The busiest agent is not always the one to cut. Try team 3.","The method was checked in TLA+, a language Amazon engineers have used on AWS designs."],
 [`There are ${tools} tools here. In Flick mode, you can throw them around.`,"Kafka, the data system, is named after the writer Franz Kafka.","TLA+ was created by Leslie Lamport, who also created LaTeX."],
 ["Every project has its own link. Add #fraud to this site's address to jump straight to one.","You crossed six gaps in space to get here. The Home dot flies you back through all of them."]];
