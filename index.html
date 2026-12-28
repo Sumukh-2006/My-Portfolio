@@ -522,21 +522,13 @@ alpha  running         1.0M
 $ dmesg
 hard limit: id=mem
 <s>rss=41992192
-limit=41943040, killed</s></div>`,TREE=`<div class="term">$ craft merge greeting
-<s>Merged greeting as ec4a092</s>
-
-$ git log --graph --oneline -3
-<s>*   ec4a092 Merge branch 'greeting'</s>
-|\\
-| * f07f92c Friendlier hello
-* | b09983e Friendlier goodbye
-|/</div>`;
+limit=41943040, killed</s></div>`;
 const PR=[
 {id:'fraud',n:'Fraud Monitor',when:'Nov to Dec 2026, started in a team of 3',p:'Scores payments as they stream in, with rules, a trained model and an account graph. We broke it seven ways and no result changed.',cta:'Break it yourself',live:'https://dist-fraudwatch.vercel.app/',repo:GH+'Distributed-Fraud-Monitoring-System',im:'<img src="assets/fraud.webp" alt="The control room: a chart of payments with the suspicious ones marked" draggable="false">'},
 {id:'interntrack',n:'InternTrack',when:'Oct to Dec 2026, team of 2',p:'Runs a campus placement season. Students find roles by meaning, and the database itself stops offer races.',cta:'Look inside',live:'https://dbms-mini-project-sand.vercel.app',repo:GH+'InternTrack',im:'<img src="assets/interntrack.webp" alt="Searching internships by describing the work in your own words" draggable="false">'},
 {id:'microcrate',n:'MicroCrate',when:'Dec 2026',p:'A tiny Docker, built from raw Linux system calls. Its own kernel module stops programs that use too much memory.',cta:'Look inside',repo:GH+'MicroCrate',im:TERM},
 {id:'gigkavach',n:'GigKavach',when:'Mar to Apr 2026, team of 4',p:'Pays delivery workers when rain, heat or gridlock costs them a day. No claim form.',cta:'Look inside',repo:GH+'GigKavach',im:'<img src="assets/gigkavach.webp" alt="Map of Bengaluru with disruption zones" draggable="false">'},
-{id:'commitcraft',n:'CommitCraft',when:'Dec 2026',p:'A working Git, written in C. It clones from GitHub, merges branches, and also runs in your browser, where you can pull the plug on it.',cta:'Try a merge',live:'https://commitcraft-git.vercel.app/',repo:GH+'CommitCraft',im:TREE}];
+{id:'commitcraft',n:'CommitCraft',when:'Dec 2026',p:'A working Git, written in C. It clones from GitHub, merges branches, and also runs in your browser, where you can pull the plug on it.',cta:'Try a merge',live:'https://commitcraft-git.vercel.app/',repo:GH+'CommitCraft',im:'<img src="assets/commitcraft-card.webp" alt="The CommitCraft website: a box to make a commit, beside a commit history drawn in dots" draggable="false">'}];
 const deck=$('#deck'),names=$('#names');let pos=0,pt=0,dn=0,dx0=0,p0=0,moved=0;
 PR.forEach((p,i)=>{const e=document.createElement('article');e.className='pj';
  e.innerHTML=`<div class="tx"><h3>${p.n}</h3><div class="by">${p.when}</div><p>${p.p}</p><div class="go"><button class="btn p" data-sheet="${p.id}">${p.cta}</button>${p.live?`<a class="btn" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}<a class="btn" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.n} code on GitHub">Code</a></div></div><div class="im">${p.im}</div>`;deck.append(e);p.el=e;
