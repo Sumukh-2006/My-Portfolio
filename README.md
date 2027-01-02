@@ -21,7 +21,7 @@
 
 ## Watch it in under a minute
 
-https://github.com/user-attachments/assets/1cdb9a9a-0c95-4944-9db9-db98c3f8e1e5
+https://github.com/user-attachments/assets/1bcb3b80-88d2-4b4a-8eaa-c79abc13d323
 
 ## What it is
 
